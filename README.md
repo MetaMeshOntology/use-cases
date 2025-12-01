@@ -57,10 +57,7 @@ Registry validation ensures that each ontology module is logically consistent an
 
 If you refer to the registry in your work, please cite:
 
-Meta Mesh Ontology  
-Version 1.0.0 (2025-10-25)  
-MetaMeshOntology GitHub  
-[https://github.com/MetaMeshOntology](https://github.com/MetaMeshOntology) 
+Blitz, R. (2025). MetaMeshOntology/meta-mesh-ontology: Meta Mesh Ontology (MMO) — Release 1.0.1 (v1.0.1). Zenodo. https://doi.org/10.5281/zenodo.17588491
 
 ## 🛠 Contributing
 
