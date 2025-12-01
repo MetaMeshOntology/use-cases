@@ -1,0 +1,826 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+    xmlns:owl="http://www.w3.org/2002/07/owl#"
+    xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+    xmlns:obo="http://purl.obolibrary.org/obo/"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/"
+    xmlns:time="http://www.w3.org/2006/time#"
+    xmlns:qudt="http://qudt.org/schema/qudt/"
+    xmlns:ro="http://purl.obolibrary.org/obo/RO_"
+    xmlns:fhir="http://hl7.org/fhir/"
+    xmlns:ogms="http://purl.obolibrary.org/obo/OGMS_"
+    xmlns:mmo="http://purl.org/mit/mmo#"
+    xmlns:mmo-aceso="http://purl.org/mit/mmo/modules/aceso#"
+    xmlns:mmo-aware="http://purl.org/mit/mmo/modules/aware#"
+    xmlns:mmo-go="http://purl.org/mit/mmo/modules/go#"
+    xmlns:mmo-hitop="http://purl.org/mit/mmo/modules/hitop#"
+    xmlns:mmo-icd10="http://purl.org/mit/mmo/modules/icd10#"
+    xmlns:mmo-iso37120="http://purl.org/mit/mmo/modules/iso37120#"
+    xmlns:mmo-loinc="http://purl.org/mit/mmo/modules/loinc#"
+    xmlns:mmo-snomed="http://purl.org/mit/mmo/modules/snomed#"
+    xmlns:mmo-soho="http://purl.org/mit/mmo/modules/soho#"
+    xmlns:mmo-umls="http://purl.org/mit/mmo/modules/umls#"
+    xmlns:cdf="http://purl.org/mit/mmo/cdf#">
+
+  <!-- ######################################## -->
+  <!-- Patient und Encounter                    -->
+  <!-- ######################################## -->
+
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#Patient_001">
+    <rdf:type rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
+    <rdfs:label xml:lang="en">38-year-old female patient with depressive symptoms</rdfs:label>
+  </rdf:Description>
+
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#OutpatientEncounter_001">
+    <rdf:type rdf:resource="http://purl.obolibrary.org/obo/OGMS_0000097"/>
+    <rdfs:label xml:lang="en">Psychiatric outpatient encounter – MMO case</rdfs:label>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+
+  <!-- ######################################## -->
+  <!-- 1. Clinical Symptoms                     -->
+  <!-- ######################################## -->
+
+  <!-- Describes slowed physical and mental movements, commonly seen in depression. -->
+  <!-- Classified as a neuropsychiatric symptom in SNOMED CT. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP01_PsychomotorRetardation">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/snomed#1144814003"/>
+    <rdfs:label xml:lang="en">Psychomotor retardation</rdfs:label>
+    <rdfs:comment xml:lang="en">Slowing of thought and movement, often associated with major depressive disorder.</rdfs:comment>
+    <rdf:value xml:lang="en">present</rdf:value>
+    <skos:exactMatch rdf:resource="http://purl.bioontology.org/ontology/SNOMEDCT/1144814003"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+
+  <!-- Group of sleep disorders involving difficulty falling or staying asleep. -->
+  <!-- Includes insomnia and other sleep pattern disruptions. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP02_Dyssomnia">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/snomed#44186003"/>
+    <rdfs:label xml:lang="en">Dyssomnia</rdfs:label>
+    <rdfs:comment xml:lang="en">Disruption in the quality, timing, or amount of sleep affecting daily functioning.</rdfs:comment>
+    <rdf:value xml:lang="en">present</rdf:value>
+    <time:hasDurationDescription>
+        <time:DurationDescription>
+            <time:weeks rdf:datatype="xsd:decimal">6.0</time:weeks>
+        </time:DurationDescription>
+    </time:hasDurationDescription>
+    <skos:exactMatch rdf:resource="http://purl.bioontology.org/ontology/SNOMEDCT/44186003"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+
+  <!-- Clinical sign involving reduced ability to focus or maintain attention. -->
+  <!-- Common in multiple neurological and psychiatric conditions. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP03_ImpairedConcentration">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/snomed#1144748009"/>
+    <rdfs:label xml:lang="en">Impaired concentration</rdfs:label>
+    <rdfs:comment xml:lang="en">Reduced ability to direct, maintain, or shift attention appropriately.</rdfs:comment>
+    <rdf:value xml:lang="en">moderate</rdf:value>
+    <skos:exactMatch rdf:resource="http://purl.bioontology.org/ontology/SNOMEDCT/1144748009"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+
+  <!-- Describes unintentional body weight reduction. -->
+  <!-- Often used as an indicator in nutritional and psychiatric evaluations. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP04_WeightLoss">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/cdf#PhysiologicalProcess"/>
+    <rdfs:label xml:lang="en">Weight loss</rdfs:label>
+    <rdfs:comment xml:lang="en">Involuntary loss of body mass over a defined period of time.</rdfs:comment>
+    <rdf:value rdf:datatype="xsd:decimal">-3.8</rdf:value>
+    <obo:IAO_0000039 rdf:resource="http://purl.obolibrary.org/obo/UO_0000009"/>
+    <time:hasDurationDescription>
+        <time:DurationDescription>
+            <time:weeks rdf:datatype="xsd:decimal">6.0</time:weeks>
+        </time:DurationDescription>
+    </time:hasDurationDescription>
+    <skos:exactMatch rdf:resource="http://purl.bioontology.org/ontology/SNOMEDCT/816160009"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+
+  <!-- Involves thoughts or ideations of ending one's own life. -->
+  <!-- Critical marker for mental health risk assessment and intervention. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP05_SuicidalThoughts">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/snomed#6471006"/>
+    <rdfs:label xml:lang="en">Suicidal thoughts</rdfs:label>
+    <rdfs:comment xml:lang="en">Ideation or mental imagery involving self-inflicted death.</rdfs:comment>
+    <rdf:value xml:lang="en">passive, no plan</rdf:value>
+    <skos:exactMatch rdf:resource="http://purl.bioontology.org/ontology/SNOMEDCT/6471006"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+
+  <!-- ######################################## -->
+  <!-- 2. Social Determinants (SOHO)           -->
+  <!-- ######################################## -->
+
+  <!-- Captures the volume or intensity of labor demanded from a person. -->
+  <!-- Relevant for modeling stress-related health conditions or burnout. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP06_AmountOfWorkload">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/soho#10091a01"/>
+    <rdfs:label xml:lang="en">Amount of workload</rdfs:label>
+    <rdfs:comment xml:lang="en">Extent of workload imposed on an individual, which can contribute to physical or psychological strain.</rdfs:comment>
+    <rdf:value xml:lang="en">low workload</rdf:value>
+    <time:hasDurationDescription>
+        <time:DurationDescription>
+            <time:hours rdf:datatype="xsd:decimal">20.0</time:hours>
+            <time:weeks rdf:datatype="xsd:decimal">1.0</time:weeks>
+        </time:DurationDescription>
+    </time:hasDurationDescription>
+    <skos:exactMatch rdf:resource="http://www.semanticweb.org/navyarenjith/ontologies/2022/7/untitled-ontology-75#10091a01"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+
+  <!-- Reflects a person's experience of unfair treatment by society. -->
+  <!-- Associated with marginalization, inequality, and chronic stress. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP07_PerceivedDiscrimination">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/soho#10063001"/>
+    <rdfs:label xml:lang="en">Perceived discrimination from society</rdfs:label>
+    <rdfs:comment xml:lang="en">Subjective perception of social exclusion or biased treatment that affects mental and emotional health.</rdfs:comment>
+    <rdf:value xml:lang="en">moderate</rdf:value>
+    <skos:exactMatch rdf:resource="http://www.semanticweb.org/navyarenjith/ontologies/2022/7/untitled-ontology-75#10063001"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+
+  <!-- Emotional stress resulting from direct or indirect exposure to violence. -->
+  <!-- Often linked to neighborhood safety and trauma. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP08_AnxietyCommunityViolence">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/soho#100710001"/>
+    <rdfs:label xml:lang="en">Anxiety from community violence</rdfs:label>
+    <rdfs:comment xml:lang="en">Psychological tension caused by fear or threat of violence in one's social or physical environment.</rdfs:comment>
+    <rdf:value xml:lang="en">mild</rdf:value>
+    <skos:exactMatch rdf:resource="http://www.semanticweb.org/navyarenjith/ontologies/2022/7/untitled-ontology-75#100710001"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+
+  <!-- Indicates income below expected or sufficient standards. -->
+  <!-- Often leads to limited access to health care or healthy living conditions. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP09_LowerEarning">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/soho#100850001"/>
+    <rdfs:label xml:lang="en">Lower earning</rdfs:label>
+    <rdfs:comment xml:lang="en">Reduced income level that constrains personal resources and contributes to social and health disadvantages.</rdfs:comment>
+    <rdf:value rdf:datatype="xsd:decimal">1150.0</rdf:value>
+    <qudt:unit rdf:resource="http://qudt.org/vocab/currency/EUR"/>
+    <time:hasDurationDescription>
+        <time:DurationDescription>
+            <time:months rdf:datatype="xsd:decimal">1.0</time:months>
+        </time:DurationDescription>
+    </time:hasDurationDescription>
+    <skos:exactMatch rdf:resource="http://www.semanticweb.org/navyarenjith/ontologies/2022/7/untitled-ontology-75#100850001"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+
+  <!-- Psychological pressure due to economic instability or debt. -->
+  <!-- Affects decision-making, mental well-being, and health-seeking behavior. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP10_FinancialStress">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/cdf#PsychologicalDisposition"/>
+    <rdfs:label xml:lang="en">Financial stress</rdfs:label>
+    <rdfs:comment xml:lang="en">Emotional and cognitive strain associated with economic hardship or financial insecurity.</rdfs:comment>
+    <rdf:value xml:lang="en">high</rdf:value>
+    <skos:exactMatch rdf:resource="http://www.semanticweb.org/navyarenjith/ontologies/2022/7/untitled-ontology-75#10091601"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+
+  <!-- ######################################## -->
+  <!-- 3. Trauma History (ACESO)               -->
+  <!-- ######################################## -->
+
+  <!-- Describes the lack of emotional support or affirmation during childhood. -->
+  <!-- Considered a form of neglect with lasting psychological effects. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP11_EmotionalNeglect">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/aceso#LP231633-1"/>
+    <rdfs:label xml:lang="en">Emotional neglect</rdfs:label>
+    <skos:notation>LP231633-1</skos:notation>
+    <rdfs:comment xml:lang="en">Lack of emotional care or validation experienced during childhood.</rdfs:comment>
+    <rdf:value xml:lang="en">present</rdf:value>
+    <obo:RO_0000086 rdf:resource="http://purl.obolibrary.org/obo/OBI_0000427"/>
+    <skos:exactMatch rdf:resource="https://bioportal.bioontology.org/ontologies/ACESO?p=classes&amp;conceptid=http://purl.bioontology.org/ontology/LNC/LP231633-1"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+
+  <!-- Captures discriminatory childhood experiences based on identity attributes. -->
+  <!-- Relevant for understanding long-term psychosocial trauma. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP12_DiscriminationIdentity">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/aceso#Suffered_From_Discrimination_Because_of_Race_Sexual_Orientation_Place_of_Birth_Disability_or_Religion"/>
+    <rdfs:label xml:lang="en">Discrimination because of identity</rdfs:label>
+    <rdfs:comment xml:lang="en">Childhood experience of exclusion or harm based on identity-related attributes.</rdfs:comment>
+    <rdf:value xml:lang="en">episodic</rdf:value>
+    <skos:exactMatch rdf:resource="https://bioportal.bioontology.org/ontologies/ACESO?p=classes&amp;conceptid=http%3A%2F%2Fwww.semanticweb.org%2Fcbmi%2Fontologies%2F2018%2F10%2Faceso%23Suffered_From_Discrimination_Because_of_Race_Sexual_Orientation_Place_of_Birth_Disability_or_Religion"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+
+  <!-- Records the death of a parent or guardian during a child's upbringing. -->
+  <!-- Often associated with grief, instability, and increased vulnerability. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP13_ParentGuardianDied">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/aceso#Lived_with_Parent_or_Guardian_who_Died"/>
+    <rdfs:label xml:lang="en">Lived with parent or guardian who died</rdfs:label>
+    <rdfs:comment xml:lang="en">Childhood experience involving the death of a primary caregiver.</rdfs:comment>
+    <rdf:value rdf:datatype="xsd:boolean">true</rdf:value>
+    <skos:exactMatch rdf:resource="https://bioportal.bioontology.org/ontologies/ACESO?p=classes&amp;conceptid=http%3A%2F%2Fwww.semanticweb.org%2Fcbmi%2Fontologies%2F2018%2F10%2Faceso%23Lived_with_Parent_or_Guardian_who_Died"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+
+  <!-- Describes living with a caregiver affected by mental illness. -->
+  <!-- A known factor influencing emotional and behavioral development. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP14_MentalIllnessInHousehold">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/aceso#Mental_Illness_In_Household"/>
+    <rdfs:label xml:lang="en">Mental illness in household</rdfs:label>
+    <rdfs:comment xml:lang="en">Childhood exposure to a mentally ill household member, impacting well-being.</rdfs:comment>
+    <rdf:value rdf:datatype="xsd:boolean">true</rdf:value>
+    <skos:exactMatch rdf:resource="https://bioportal.bioontology.org/ontologies/ACESO?p=classes&amp;conceptid=http%3A%2F%2Fwww.semanticweb.org%2Fcbmi%2Fontologies%2F2018%2F10%2Faceso%23Mental_Illness_In_Household"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+
+  <!-- Records experiences of physical abuse during childhood. -->
+  <!-- Relevant for trauma-informed health and intervention models. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP15_PhysicalAbuse">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/aceso#Has_Been_Physically_Abused"/>
+    <rdfs:label xml:lang="en">Has been physically abused</rdfs:label>
+    <rdfs:comment xml:lang="en">Childhood experience involving direct physical harm by a caregiver or other person.</rdfs:comment>
+    <rdf:value rdf:datatype="xsd:boolean">false</rdf:value>
+    <skos:exactMatch rdf:resource="https://bioportal.bioontology.org/ontologies/ACESO?p=classes&amp;conceptid=http%3A%2F%2Fwww.semanticweb.org%2Fcbmi%2Fontologies%2F2018%2F10%2Faceso%23Has_Been_Physically_Abused"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+
+  <!-- ######################################## -->
+  <!-- 4. Environmental Parameters (ISO 37120) -->
+  <!-- ######################################## -->
+
+  <!-- Evaluates ambient noise impact in urban zones. -->
+  <!-- Correlates with mental health and urban stress. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP16_NoisePollution">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/iso37120#NoisePollutionIndicator"/>
+    <rdfs:label xml:lang="en">Noise pollution (city-level)</rdfs:label>
+    <rdfs:comment xml:lang="en">
+        This indicator assesses the extent of environmental noise exposure in urban areas, 
+        which can negatively affect physical and mental health, sleep quality, and overall well-being.
+    </rdfs:comment> 
+    <rdf:value rdf:datatype="xsd:decimal">62.0</rdf:value>
+    <qudt:unit rdf:resource="http://qudt.org/vocab/unit/DeciB"/>
+    <skos:closeMatch rdf:resource="http://ontology.eil.utoronto.ca/GCI/Environment/Pollution.owl#Noise_pollution_concentration"/>
+    <skos:closeMatch rdf:resource="http://snomed.info/id/102412001"/>
+    <skos:relatedMatch rdf:resource="https://sdg-indikatoren.de/en/3-4-1/"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+
+  <!-- Measures harmful particulate exposure in air. -->
+  <!-- Supports fine-grained environmental quality assessments. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP17_PM25">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/iso37120#PM25Indicator"/>
+    <rdfs:label xml:lang="en">Fine particulate matter (PM2.5) concentration</rdfs:label>
+    <rdfs:comment xml:lang="en">
+        This indicator measures the concentration of fine particulate matter (PM2.5) in the ambient air, 
+        which poses serious health risks, particularly for the respiratory and cardiovascular systems.
+    </rdfs:comment>
+    <rdf:value rdf:datatype="xsd:decimal">12.4</rdf:value>
+    <qudt:unit rdf:resource="http://qudt.org/vocab/unit/MicroGM-PER-M3"/>
+    <skos:exactMatch rdf:resource="https://sdg-indikatoren.de/en/11.6.1"/>
+    <skos:closeMatch rdf:resource="https://sdg-indikatoren.de/en/3.9.1"/>
+    <skos:closeMatch rdf:resource="http://ontology.eil.utoronto.ca/GCI/Environment/Pollution.owl#PM2.5_concentration"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+
+  <!-- Tracks per capita access to public green areas. -->
+  <!-- Indicates livability and urban planning efficiency. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP18_GreenArea">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/iso37120#GreenAreaIndicator"/>
+    <rdfs:label xml:lang="en">Green area per 100,000 population</rdfs:label>
+    <rdfs:comment xml:lang="en">
+        This indicator measures the total area of publicly accessible green spaces in a city, 
+        standardized per 100,000 inhabitants, reflecting urban livability and environmental quality.
+    </rdfs:comment>
+    <rdf:value rdf:resource="#GreenAreaPer100kPop"/>
+    <skos:exactMatch rdf:resource="https://sdg-indikatoren.de/en/11-7-1/"/>
+    <skos:notation rdf:datatype="xsd:string">11.7.1</skos:notation> 
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+  <fhir:Quantity rdf:about="#GreenAreaPer100kPop">
+    <fhir:value rdf:datatype="xsd:decimal">28.5</fhir:value>
+    <fhir:unit>[ha]/100000{cap}</fhir:unit>
+    <fhir:code>[ha]/100000{cap}</fhir:code>
+    <fhir:system rdf:resource="http://unitsofmeasure.org"/>
+  </fhir:Quantity>
+
+  <!-- Captures transport usage relative to population. -->
+  <!-- Reflects public transit availability and demand. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP19_PublicTransportTrips">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/iso37120#PTTPCIndicator"/>
+    <rdfs:label xml:lang="en">Annual number of public transport trips per capita</rdfs:label>
+    <rdfs:comment xml:lang="en">
+        This indicator captures the total number of public transport trips taken annually, 
+        normalized by the city’s population, serving as a measure of urban mobility and transit system usage.
+    </rdfs:comment> 
+    <rdf:value rdf:resource="#TripsPerCapitaPerYear"/>
+    <skos:exactMatch rdf:resource="https://sdg-indikatoren.de/en/11-2-1/"/>
+    <skos:notation rdf:datatype="xsd:string">11.2.1</skos:notation>   
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+  <fhir:Quantity rdf:about="#TripsPerCapitaPerYear">
+    <fhir:value rdf:datatype="xsd:decimal">142.0</fhir:value>
+    <fhir:unit>{trip}/{cap}/a</fhir:unit>
+    <fhir:code>{trip}/{cap}/a</fhir:code>
+    <fhir:system rdf:resource="http://unitsofmeasure.org"/>
+  </fhir:Quantity>
+
+
+  <!-- Documents urban ozone levels from air monitoring. -->
+  <!-- Relevant for respiratory public health research. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP20_Ozone">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/iso37120#OzoneIndicator"/>
+    <rdfs:label xml:lang="en">Ozone (O3) concentration</rdfs:label>
+    <rdfs:comment xml:lang="en">
+        This indicator represents the concentration of ground-level ozone (O₃) in ambient air, 
+        a harmful pollutant that can trigger respiratory problems and aggravate cardiovascular diseases.
+    </rdfs:comment>
+    <rdf:value rdf:resource="#OzoneConcentration"/>
+    <skos:closeMatch rdf:resource="https://sdg-indikatoren.de/en/3-9-1/"/>
+    <skos:closeMatch rdf:resource="http://ontology.eil.utoronto.ca/GCI/Environment/Pollution.owl#O3_concentration"/>
+    <skos:closeMatch rdf:resource="https://uts.nlm.nih.gov/umls/concept/C0030106"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+  <fhir:Quantity rdf:about="#OzoneConcentration">
+    <fhir:value rdf:datatype="xsd:decimal">54.0</fhir:value>
+    <fhir:unit>µg/m³</fhir:unit>
+    <fhir:code>ug/m3</fhir:code>
+    <fhir:system rdf:resource="http://unitsofmeasure.org"/>
+  </fhir:Quantity>
+
+  <!-- ######################################## -->
+  <!-- 5. Genetics & Molecular Biology (GO)    -->
+  <!-- ######################################## -->
+
+  <!-- Movement of neurotransmitters into, out of, or within -->
+  <!-- a cell, or between cells. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP21_NeurotransmitterTransport">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/go#GO_0006836"/>
+    <rdfs:label xml:lang="en">Neurotransmitter transport</rdfs:label>
+    <rdfs:comment xml:lang="en">The directed movement of neurotransmitters by means of cellular transport mechanisms.</rdfs:comment>
+    <rdf:value xml:lang="en">downregulated</rdf:value>
+    <skos:exactMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0006836"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+
+  <!-- Involves chemical reactions and pathways of catecholamines -->
+  <!-- such as dopamine or epinephrine. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP22_CatecholamineMetabolism">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/go#GO_0006584"/>
+    <rdfs:label xml:lang="en">Catecholamine metabolic process</rdfs:label>
+    <rdfs:comment xml:lang="en">Series of chemical reactions and pathways involving catecholamines, including synthesis and degradation.</rdfs:comment>
+    <rdf:value xml:lang="en">reduced activity</rdf:value>
+    <skos:exactMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0006584"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+
+  <!-- Process that stops, prevents or reduces frequency, rate  -->
+  <!-- or extent of neuron differentiation.  -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP23_NegRegNeuronDiff">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/go#GO_0045665"/>
+    <rdfs:label xml:lang="en">Negative regulation of neuron differentiation</rdfs:label>
+    <rdfs:comment xml:lang="en">Any process that decreases the frequency, rate or extent of neuron differentiation.</rdfs:comment>
+    <rdf:value xml:lang="en">normal</rdf:value>
+    <skos:exactMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0045665"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+
+  <!-- A change in state or activity of a cell or organism  -->
+  <!-- in response to a stress stimulus.  -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP24_ResponseToStress">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/go#GO_0006950"/>
+    <rdfs:label xml:lang="en">Response to stress</rdfs:label>
+    <rdfs:comment xml:lang="en">Any process that results in a change in state or activity of a cell or an organism as a result of a stress stimulus.</rdfs:comment>
+    <rdf:value xml:lang="en">upregulated</rdf:value>
+    <skos:exactMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0006950"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+
+  <!-- Regulation of concentration of free calcium ions -->
+  <!-- in the cytosol.  -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP25_RegCytosolicCalcium">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/go#GO_0051480"/>
+    <rdfs:label xml:lang="en">Regulation of cytosolic calcium ion concentration</rdfs:label>
+    <rdfs:comment xml:lang="en">Any process that modulates the frequency, rate or extent of calcium ion levels in the cytosol.</rdfs:comment>
+    <rdf:value xml:lang="en">slightly dysregulated</rdf:value>
+    <skos:exactMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0051480"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+
+  <!-- ######################################## -->
+  <!-- 6. Physiology & Biomarkers (LOINC)      -->
+  <!-- ######################################## -->
+
+  <!-- Measures peak cortisol concentration in the morning. -->
+  <!-- Relevant in evaluating adrenal function and circadian rhythm. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP26_CortisolAMPeak">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/loinc#9813-7"/>
+    <rdfs:label xml:lang="en">Cortisol^AM peak specimen:MCnc:Pt:Ser/Plas:Qn</rdfs:label>
+    <rdfs:comment xml:lang="en">Quantifies morning peak cortisol levels to evaluate adrenal function and stress response.</rdfs:comment>
+    <rdf:value rdf:resource="#Quantity9813-7"/>
+    <skos:exactMatch rdf:resource="http://purl.bioontology.org/ontology/LNC/9813-7"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+  <fhir:Quantity rdf:about="#Quantity9813-7">
+    <fhir:value rdf:datatype="xsd:decimal">21.8</fhir:value>    
+    <fhir:unit value="µg/dL"/>
+    <fhir:system value="http://unitsofmeasure.org"/>
+    <fhir:code value="ug/dL"/>
+  </fhir:Quantity>
+
+  <!-- Records the number of heartbeats per minute at a given point in time. -->
+  <!-- Used as a vital sign in clinical assessments and monitoring. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP27_HeartRate">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/loinc#8867-4"/>
+    <rdfs:label xml:lang="en">Heart rate:NRat:Pt:XXX:Qn</rdfs:label>
+    <rdfs:comment xml:lang="en">Measurement of pulse rate expressed as beats per minute, used in cardiovascular evaluation.</rdfs:comment>
+    <rdf:value rdf:resource="#Quantity8867-4"/>
+    <skos:exactMatch rdf:resource="http://purl.bioontology.org/ontology/LNC/8867-4"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+  <fhir:Quantity rdf:about="#Quantity8867-4">
+    <fhir:value rdf:datatype="xsd:decimal">87.0</fhir:value> 
+    <fhir:unit value="beats/minute"/>
+    <fhir:system value="http://unitsofmeasure.org"/>
+    <fhir:code value="/min"/>
+  </fhir:Quantity>
+
+  <!-- Calculates the ratio between weight and height for health risk classification. -->
+  <!-- Widely used in obesity, malnutrition, and fitness evaluations. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP28_BMI">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/loinc#39156-5"/>
+    <rdfs:label xml:lang="en">Body mass index:Ratio:Pt:^Patient:Qn</rdfs:label>
+    <rdfs:comment xml:lang="en">Quantitative index derived from weight and height, used to categorize body composition.</rdfs:comment>
+    <rdf:value rdf:resource="#Quantity39156-5"/>
+    <skos:exactMatch rdf:resource="http://purl.bioontology.org/ontology/LNC/39156-5"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+  <fhir:Quantity rdf:about="#Quantity39156-5">
+    <fhir:value rdf:datatype="xsd:decimal">22.7</fhir:value> 
+    <fhir:unit value="kg/m²"/>
+    <fhir:system value="http://unitsofmeasure.org"/>
+    <fhir:code value="kg/m2"/>
+  </fhir:Quantity>
+
+  <!-- Measures combined concentration of two forms of vitamin D in serum or plasma. -->
+  <!-- Important for diagnosing vitamin D deficiency or metabolic disorders. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP29_VitaminD">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/loinc#62292-8"/>
+    <rdfs:label xml:lang="en">Calcidiol+ercalcidiol:MCnc:Pt:Ser/Plas:Qn</rdfs:label>
+    <rdfs:comment xml:lang="en">Assesses total vitamin D status by quantifying 25-hydroxy and 24,25-dihydroxy derivatives.</rdfs:comment>
+    <rdf:value rdf:resource="#Quantity62292-8"/>
+    <skos:exactMatch rdf:resource="http://purl.bioontology.org/ontology/LNC/62292-8"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+  <fhir:Quantity rdf:about="#Quantity62292-8">
+    <fhir:value rdf:datatype="xsd:decimal">17.2</fhir:value>
+    <fhir:unit value="ng/mL"/>
+    <fhir:system value="http://unitsofmeasure.org"/>
+    <fhir:code value="ng/mL"/>
+  </fhir:Quantity>
+
+  <!-- Detects inflammation through concentration of C-reactive protein in serum. -->
+  <!-- Used in infection diagnosis, autoimmune disorders, and cardiovascular risk assessment. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP30_CRP">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/loinc#1988-5"/>
+    <rdfs:label xml:lang="en">C reactive protein:MCnc:Pt:Ser/Plas:Qn</rdfs:label>
+    <rdfs:comment xml:lang="en">Biomarker of systemic inflammation indicating acute or chronic inflammatory states.</rdfs:comment>
+    <rdf:value rdf:resource="#Quantity1988-5"/>
+    <skos:exactMatch rdf:resource="http://purl.bioontology.org/ontology/LNC/1988-5"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+    <fhir:Quantity rdf:about="#Quantity1988-5">
+    <fhir:value rdf:datatype="xsd:decimal">4.1</fhir:value>
+    <fhir:unit value="mg/L"/>
+    <fhir:system value="http://unitsofmeasure.org"/>
+    <fhir:code value="mg/L"/>
+  </fhir:Quantity>
+
+  <!-- ######################################## -->
+  <!-- 7. Behavioral & Lifestyle (HiTOP)       -->
+  <!-- ######################################## -->
+
+  <!-- Reflects a tendency toward emotional withdrawal and reduced social engagement. -->
+  <!-- Central for describing the detachment domain in psychopathology. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP31_Detachment">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/hitop#P004R1"/>
+    <rdfs:label xml:lang="en">Detachment</rdfs:label>
+    <rdfs:comment xml:lang="en">Pattern of interpersonal withdrawal, anhedonia, and restricted affectivity.</rdfs:comment>
+    <rdf:value xml:lang="en">moderate</rdf:value>
+    <skos:exactMatch rdf:resource="http://purl.org/hitop#P004R1"/>
+    <skos:closeMatch rdf:resource="http://purl.obolibrary.org/obo/MFOMD_0000111"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+
+  <!-- Captures tendencies toward impulsivity, risk-taking, and poor behavioral control. -->
+  <!-- A core dimension of externalizing psychopathology. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP32_Disinhibition">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/hitop#P005xY"/>
+    <rdfs:label xml:lang="en">Disinhibition</rdfs:label>
+    <rdfs:comment xml:lang="en">Tendency to act impulsively, disregard rules, and fail to plan ahead.</rdfs:comment>
+    <rdf:value xml:lang="en">low</rdf:value>
+    <skos:exactMatch rdf:resource="http://purl.org/hitop#P005xY"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+
+  <!-- Reflects a lack of motivation to initiate and sustain goal-directed activity. -->
+  <!-- Central trait in the avolition subdomain of negative affectivity and schizophrenia spectrum. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP33_Avolition">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/hitop#C00tUQ"/>
+    <rdfs:label xml:lang="en">Avolition</rdfs:label>
+    <rdfs:comment>
+        Disposition characterized by diminished motivation to initiate and persist in purposeful activities,
+        often observed in mood disorders and schizophrenia spectrum conditions.
+    </rdfs:comment>
+    <rdf:value xml:lang="en">moderate-to-severe</rdf:value>
+    <skos:exactMatch rdf:resource="http://purl.org/hitop#C00tUQ"/>
+    <skos:exactMatch rdf:resource="http://purl.obolibrary.org/obo/MFOMD_0000165"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+
+  <!-- Describes the inability to experience pleasure or positive affect. -->
+  <!-- Often associated with depression and negative affectivity. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP34_Anhedonia">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/hitop#C00XyI"/>
+    <rdfs:label xml:lang="en">Anhedonia</rdfs:label>
+    <rdfs:comment xml:lang="en">Marked reduction in capacity to feel pleasure, reward, or interest in normally enjoyable activities.</rdfs:comment>
+    <rdf:value xml:lang="en">severe</rdf:value>
+    <skos:exactMatch rdf:resource="http://purl.org/hitop#C00XyI"/>
+    <skos:exactMatch rdf:resource="http://purl.obolibrary.org/obo/MFOMD_0000154"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+
+  <!-- Reflects interpersonal hostility, manipulation, and lack of empathy. -->
+  <!-- Central trait in the antagonism domain of personality pathology. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP35_Antagonism">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/hitop#P006gM"/>
+    <rdfs:label xml:lang="en">Antagonism</rdfs:label>
+    <rdfs:comment xml:lang="en">Disposition characterized by callousness, deceitfulness, and oppositional behavior.</rdfs:comment>
+    <rdf:value xml:lang="en">low</rdf:value>
+    <skos:exactMatch rdf:resource="http://purl.org/hitop#P006gM"/>
+    <skos:closeMatch rdf:resource="http://purl.obolibrary.org/obo/MFOMD_0000199"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+
+  <!-- ######################################## -->
+  <!-- 8. Neurocognitive & Psychometric (UMLS) -->
+  <!-- ######################################## -->
+
+  <!-- Measures working memory and executive control by recalling digit sequences in reverse. -->
+  <!-- Common subtest in intelligence and attention assessments. -->  
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP36_DigitSpanReverse">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/cdf#CognitivePerformance"/>
+    <rdfs:label xml:lang="en">Digit span reverse</rdfs:label>
+    <rdfs:comment xml:lang="en">Task requiring backward recall of number sequences, used to assess working memory and mental manipulation.</rdfs:comment>
+    <rdf:value rdf:resource="#QuantityDigitSpanReverse"/>
+    <skos:exactMatch rdf:resource="https://uts.nlm.nih.gov/uts/umls/concept/C0589053"/>
+    <skos:closeMatch rdf:resource="http://purl.obolibrary.org/obo/NPT_0010043"/>
+    <skos:exactMatch rdf:resource="https://uts.nlm.nih.gov/uts/umls/concept/C0589053"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+  <fhir:Quantity rdf:about="#QuantityDigitSpanReverse">
+    <fhir:value rdf:datatype="xsd:integer">4</fhir:value>
+    <fhir:unit value="digits"/>
+    <fhir:system value="http://unitsofmeasure.org"/>
+    <fhir:code value="1"/>
+  </fhir:Quantity>
+
+  <!-- Assesses verbal learning, recall, and recognition over multiple trials. -->
+  <!-- Widely used in the evaluation of episodic memory and learning curves. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP37_CVLT">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/umls#C0589055"/>
+    <rdfs:label xml:lang="en">California Verbal Learning Test</rdfs:label>
+    <rdfs:comment xml:lang="en">Multi-trial verbal memory test assessing encoding, storage, and retrieval of word lists.</rdfs:comment>
+    <rdf:value rdf:resource="#QuantityCVLT"/>
+    <skos:exactMatch rdf:resource="https://uts.nlm.nih.gov/uts/umls/concept/C0589055"/>
+    <skos:closeMatch rdf:resource="http://purl.obolibrary.org/obo/NPT_0010055"/>
+    <skos:exactMatch rdf:resource="https://uts.nlm.nih.gov/uts/umls/concept/C0589055"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+  <fhir:Quantity rdf:about="#QuantityCVLT">
+    <fhir:value rdf:datatype="xsd:integer">42</fhir:value>
+    <fhir:unit value="T-score"/>
+    <fhir:system value="http://unitsofmeasure.org"/>
+    <fhir:code value="1"/>
+  </fhir:Quantity>
+
+  <!-- Measures cognitive flexibility, inhibition, and executive function through color-word conflict tasks. -->
+  <!-- Sensitive to frontal lobe dysfunction. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP38_Stroop">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/umls#C2718024"/>
+    <rdfs:label xml:lang="en">Stroop Test</rdfs:label>
+    <rdfs:comment xml:lang="en">Neurocognitive task measuring response inhibition by naming ink color of incongruent color words.</rdfs:comment>
+    <rdf:value rdf:resource="#QuantityStroop"/>
+    <skos:exactMatch rdf:resource="https://uts.nlm.nih.gov/uts/umls/concept/C2718024"/>
+    <skos:closeMatch rdf:resource="http://purl.obolibrary.org/obo/NPT_0010081"/>
+    <skos:exactMatch rdf:resource="https://uts.nlm.nih.gov/uts/umls/concept/C2718024"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+  <fhir:Quantity rdf:about="#QuantityStroop">
+    <fhir:value rdf:datatype="xsd:integer">39</fhir:value>
+    <fhir:unit value="interference score"/>
+    <fhir:system value="http://unitsofmeasure.org"/>
+    <fhir:code value="1"/>
+  </fhir:Quantity>
+
+  <!-- Assesses visual attention, sequencing, and motor speed through number tracing. -->
+  <!-- Often used in cognitive screening and executive function evaluation. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP39_TMT_A">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/cdf#CognitivePerformance"/>
+    <rdfs:label xml:lang="en">Trail Making Test Part A</rdfs:label>
+    <rdfs:comment xml:lang="en">Test where individuals rapidly connect numbered circles in order, used to assess visual-motor tracking.</rdfs:comment>
+    <rdf:value rdf:resource="#QuantityTMT_A"/>
+    <skos:exactMatch rdf:resource="https://uts.nlm.nih.gov/uts/umls/concept/C4063946"/>
+    <skos:closeMatch rdf:resource="http://purl.obolibrary.org/obo/NPT_0010032"/>
+    <skos:exactMatch rdf:resource="https://uts.nlm.nih.gov/uts/umls/concept/C4063946"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+  <fhir:Quantity rdf:about="#QuantityTMT_A">
+    <fhir:value rdf:datatype="xsd:integer">42</fhir:value>
+    <fhir:unit value="seconds"/>
+    <fhir:system value="http://unitsofmeasure.org"/>
+    <fhir:code value="s"/>
+  </fhir:Quantity>
+
+  <!-- Evaluates abstract reasoning and cognitive flexibility through card-sorting rules. -->
+  <!-- Often applied to detect frontal lobe dysfunction and executive deficits. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP40_WCST">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/umls#C0451592"/>
+    <rdfs:label xml:lang="en">Wisconsin Card Sorting Test</rdfs:label>
+    <rdfs:comment xml:lang="en">Task that assesses set shifting and abstract thinking by requiring classification of cards by changing rules.</rdfs:comment>
+    <rdf:value rdf:resource="#QuantityWCST"/>
+    <skos:exactMatch rdf:resource="https://uts.nlm.nih.gov/uts/umls/concept/C0451592"/>
+    <skos:closeMatch rdf:resource="http://purl.obolibrary.org/obo/NPT_0010036"/>
+    <skos:exactMatch rdf:resource="https://uts.nlm.nih.gov/uts/umls/concept/C0451592"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+  <fhir:Quantity rdf:about="#QuantityWCST">
+    <fhir:value rdf:datatype="xsd:integer">18</fhir:value>
+    <fhir:unit value="perseverative errors"/>
+    <fhir:system value="http://unitsofmeasure.org"/>
+    <fhir:code value="1"/>
+  </fhir:Quantity>
+
+  <!-- ######################################## -->
+  <!-- 9. Sensor Data (AWARE)                  -->
+  <!-- ######################################## -->
+
+  <!-- Represents digital screen usage during night hours. -->
+  <!-- Supports modeling of sleep-related digital behaviors. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP41_NightTimeScreenActivity">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/aware#screen"/>
+    <rdfs:label xml:lang="en">Night-time screen activity</rdfs:label>
+    <rdfs:comment xml:lang="en">Digital screen usage patterns during night hours, as recorded by AWARE Framework sensors.</rdfs:comment>
+    <rdf:value rdf:resource="#QuantityScreenTime"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+  <fhir:Quantity rdf:about="#QuantityScreenTime">
+    <fhir:value rdf:datatype="xsd:integer">120</fhir:value>
+    <fhir:unit value="minutes per night"/>
+    <fhir:system value="http://unitsofmeasure.org"/>
+    <fhir:code value="min"/>
+  </fhir:Quantity>
+  <time:DurationDescription>
+      <time:days rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.0</time:days>
+  </time:DurationDescription>
+
+  <!-- Captures movement patterns indicating daily rhythms. -->
+  <!-- Based on linear accelerometer sensor data streams. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP42_CircadianActivityPattern">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/aware#linear-accelerometer"/>
+    <rdfs:label xml:lang="en">Circadian activity pattern</rdfs:label>
+    <rdfs:comment xml:lang="en">Physical activity rhythms detected by accelerometer sensors, indicating circadian behavioral patterns.</rdfs:comment>
+    <rdf:value rdf:resource="#QuantityCircadianPeaks"/>
+    <skos:closeMatch rdf:resource="http://purl.obolibrary.org/obo/GO_0022410"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+  <fhir:Quantity rdf:about="#QuantityCircadianPeaks">
+    <fhir:value rdf:datatype="xsd:integer">9</fhir:value>
+    <fhir:unit value="activity peaks per day"/>
+    <fhir:system value="http://unitsofmeasure.org"/>
+    <fhir:code value="1"/>
+  </fhir:Quantity>
+  <time:DurationDescription>
+    <time:days rdf:datatype="xsd:decimal">1.0</time:days>
+  </time:DurationDescription>
+
+  <!-- Represents user typing patterns on digital devices. -->
+  <!-- Enables modeling of interaction and behavioral signals. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP43_TypingBehavior">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/aware#keyboard"/>
+    <rdfs:label xml:lang="en">Typing behavior</rdfs:label>
+    <rdfs:comment xml:lang="en">Patterns of typing interactions on digital devices, as recorded by the AWARE keyboard plugin.</rdfs:comment>
+    <rdf:value rdf:resource="#QuantityTypingBehavior"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+  <fhir:Quantity rdf:about="#QuantityTypingBehavior">
+    <fhir:value rdf:datatype="xsd:integer">3800</fhir:value>
+    <fhir:unit value="keystrokes per day"/>
+    <fhir:system value="http://unitsofmeasure.org"/>
+    <fhir:code value="1"/>
+  </fhir:Quantity>
+  <time:DurationDescription>
+    <time:days rdf:datatype="xsd:decimal">1.0</time:days>
+  </time:DurationDescription>
+
+  <!-- Covers phone call and messaging behavior patterns. -->
+  <!-- Captures communication activity for behavioral modeling. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP44_CommunicationBehavior">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/aware#communication"/>
+    <rdfs:label xml:lang="en">Communication behavior</rdfs:label>
+    <rdfs:comment xml:lang="en">Patterns of calls, messages, and related communication activities, as tracked by AWARE Framework sensors.</rdfs:comment>
+    <rdf:value rdf:resource="#QuantityCommunicationBehavior"/>
+    <skos:closeMatch rdf:resource="http://purl.obolibrary.org/obo/NBO_0000612"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+  <fhir:Quantity rdf:about="#QuantityCommunicationBehavior">
+    <fhir:value rdf:datatype="xsd:integer">2</fhir:value>
+    <fhir:unit value="outgoing calls per day"/>
+    <fhir:system value="http://unitsofmeasure.org"/>
+    <fhir:code value="1"/>
+  </fhir:Quantity>
+  <time:DurationDescription>
+    <time:days rdf:datatype="xsd:decimal">1.0</time:days>
+  </time:DurationDescription>
+
+  <!-- Tracks GPS-derived movement and location behaviors. -->
+  <!-- Supports modeling of mobility and spatial activity patterns. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP45_GPSMobilityPattern">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/aware#locations"/>
+    <rdfs:label xml:lang="en">GPS-based mobility pattern</rdfs:label>
+    <rdfs:comment xml:lang="en">Movement patterns detected via GPS sensors, indicating mobility and location-related behaviors.</rdfs:comment>
+    <rdf:value rdf:resource="#QuantityGPSMobility"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+  <fhir:Quantity rdf:about="#QuantityGPSMobility">
+    <fhir:value rdf:datatype="xsd:decimal">3.1</fhir:value>
+    <fhir:unit value="km per day"/>
+    <fhir:system value="http://unitsofmeasure.org"/>
+    <fhir:code value="km"/>
+  </fhir:Quantity>
+  <time:DurationDescription>
+      <time:days rdf:datatype="xsd:decimal">1.0</time:days>
+  </time:DurationDescription>
+
+  <!-- ######################################## -->
+  <!-- 10. Previous Diagnoses (ICD-10)        -->
+  <!-- ######################################## -->
+
+  <!-- Describes persistent fear and avoidance of social situations. -->
+  <!-- Characteristic of anxiety-related social phobia disorders. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP46_SocialPhobias">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/icd10#F40.1"/>
+    <rdfs:label xml:lang="en">Social phobias</rdfs:label>
+    <rdfs:comment xml:lang="en">Persistent fear of being observed or judged in social settings, often leading to avoidance behavior.</rdfs:comment>
+    <rdf:value xml:lang="en">F40.1</rdf:value>
+    <skos:exactMatch rdf:resource="http://purl.bioontology.org/ontology/ICD10/F40.1"/>
+    <skos:exactMatch rdf:resource="https://disease-ontology.org/?id=DOID:11257"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+
+  <!-- Describes fear of places or situations where escape may be difficult. -->
+  <!-- Often linked to panic symptoms and avoidance of public spaces. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP47_Agoraphobia">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/icd10#F40.0"/>
+    <rdfs:label xml:lang="en">Agoraphobia</rdfs:label>
+    <rdfs:comment xml:lang="en">Marked anxiety about being in places or situations where help may be unavailable or escape difficult, such as crowds or open spaces.</rdfs:comment>
+    <rdf:value xml:lang="en">F40.0</rdf:value>
+    <skos:exactMatch rdf:resource="http://purl.bioontology.org/ontology/ICD10/F40.0"/>
+    <skos:exactMatch rdf:resource="http://purl.obolibrary.org/obo/MFOMD_0000128"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+
+  <!-- Characterized by rigid perfectionism, orderliness, and control. -->
+  <!-- Falls under personality disorders in ICD-10. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP48_AnankasticPD">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/icd10#F60.5"/>
+    <rdfs:label xml:lang="en">Anankastic personality disorder</rdfs:label>
+    <rdfs:comment xml:lang="en">A persistent pattern of preoccupation with order, perfection, and control at the expense of flexibility and openness.</rdfs:comment>
+    <rdf:value xml:lang="en">F60.5</rdf:value>
+    <skos:exactMatch rdf:resource="http://purl.bioontology.org/ontology/ICD10/F60.5"/>
+    <skos:exactMatch rdf:resource="https://disease-ontology.org/?id=DOID:10932"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+
+  <!-- Covers psychological and behavioral impairments due to alcohol abuse. -->
+  <!-- Associated with social, physical, and mental consequences. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP49_HarmfulUseAlcohol">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/icd10#F10.1"/>
+    <rdfs:label xml:lang="en">Harmful use of alcohol</rdfs:label>
+    <rdfs:comment xml:lang="en">Pattern of alcohol use that is damaging to physical or mental health, without meeting the criteria for dependence.</rdfs:comment>
+    <rdf:value xml:lang="en">F10.1</rdf:value>
+    <skos:exactMatch rdf:resource="http://purl.bioontology.org/ontology/ICD10/F10.1"/>
+    <skos:exactMatch rdf:resource="https://disease-ontology.org/?id=DOID:1574"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+
+  <!-- Involves multiple physical symptoms without adequate medical explanation. -->
+  <!-- Often linked to psychological distress and maladaptive coping. -->
+  <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP50_SomatizationDisorder">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/icd10#F45.0"/>
+    <rdfs:label xml:lang="en">Somatization disorder</rdfs:label>
+    <rdfs:comment xml:lang="en">Characterized by recurrent, multiple, and medically unexplained somatic symptoms over a prolonged period.</rdfs:comment>
+    <rdf:value xml:lang="en">F45.0</rdf:value>
+    <skos:exactMatch rdf:resource="http://purl.bioontology.org/ontology/ICD10/F45.0"/>
+    <skos:exactMatch rdf:resource="https://disease-ontology.org/?id=DOID:13918"/>
+    <obo:IAO_0000136 rdf:resource="http://purl.org/mit/mmo/usecase#Patient_001"/>
+  </rdf:Description>
+
+</rdf:RDF>
