@@ -1,0 +1,21 @@
+{
+  "title": "MMO Use Cases: Synthetic Mental Health Competency-Question Evaluation",
+  "description": "Versioned synthetic mental health use case and executable competency-question evaluation for the Meta Mesh Ontology, Core Domain Framework, and ten domain modules.",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Blitz, Rogério",
+      "orcid": "0000-0002-4505-4593"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.1.0",
+  "keywords": [
+    "Meta Mesh Ontology",
+    "mental health",
+    "competency questions",
+    "semantic interoperability",
+    "RDF",
+    "OWL"
+  ]
+}

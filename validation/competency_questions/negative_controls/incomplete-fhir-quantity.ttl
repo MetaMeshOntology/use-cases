@@ -1,0 +1,6 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix usecase: <http://purl.org/mit/mmo/usecase#> .
+
+usecase:NegativeIncompleteQuantity a fhir:Quantity ;
+  fhir:code "mg" ;
+  fhir:system "http://unitsofmeasure.org" .

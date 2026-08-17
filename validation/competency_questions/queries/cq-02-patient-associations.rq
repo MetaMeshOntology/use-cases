@@ -1,0 +1,12 @@
+PREFIX iao: <http://purl.obolibrary.org/obo/>
+PREFIX usecase: <http://purl.org/mit/mmo/usecase#>
+
+ASK WHERE {
+  FILTER NOT EXISTS {
+    ?dataPoint a ?type .
+    FILTER(REGEX(STR(?dataPoint), "^http://purl\\.org/mit/mmo/usecase#DP[0-9]{2}_"))
+    FILTER NOT EXISTS {
+      ?dataPoint iao:IAO_0000136 usecase:Patient_001 .
+    }
+  }
+}

@@ -1,0 +1,14 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix iao: <http://purl.obolibrary.org/obo/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix usecase: <http://purl.org/mit/mmo/usecase#> .
+@prefix icd10: <http://purl.org/mit/mmo/modules/icd10#> .
+
+usecase:DP97_NegativeICD10Quantity a icd10:F40.1 ;
+  rdf:value usecase:NegativeICD10Quantity ;
+  iao:IAO_0000136 usecase:Patient_001 .
+
+usecase:NegativeICD10Quantity a fhir:Quantity ;
+  fhir:code "1" ;
+  fhir:system "http://unitsofmeasure.org" ;
+  fhir:unit "score" .

@@ -1,0 +1,15 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX mmo: <http://purl.org/mit/mmo#>
+
+ASK WHERE {
+  FILTER NOT EXISTS {
+    ?dataPoint a ?moduleClass .
+    FILTER(REGEX(STR(?dataPoint), "^http://purl\\.org/mit/mmo/usecase#DP[0-9]{2}_"))
+    FILTER(STRSTARTS(STR(?moduleClass), "http://purl.org/mit/mmo/modules/"))
+    FILTER NOT EXISTS {
+      { ?moduleClass dcterms:source ?source }
+      UNION
+      { ?moduleClass mmo:hasSource ?source }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+PREFIX fhir: <http://hl7.org/fhir/>
+
+ASK WHERE {
+  FILTER NOT EXISTS {
+    ?quantity a fhir:Quantity .
+    FILTER(
+      NOT EXISTS { ?quantity fhir:code ?code }
+      || NOT EXISTS { ?quantity fhir:system ?system }
+      || NOT EXISTS { ?quantity fhir:unit ?unit }
+    )
+  }
+}

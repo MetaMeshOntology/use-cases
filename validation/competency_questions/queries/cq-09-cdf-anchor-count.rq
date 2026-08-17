@@ -1,0 +1,10 @@
+PREFIX mmo: <http://purl.org/mit/mmo#>
+
+SELECT (COUNT(DISTINCT ?cdfAnchor) AS ?value)
+WHERE {
+  ?dataPoint a ?moduleClass .
+  ?moduleClass mmo:isConstantRefinementOf ?cdfAnchor .
+  FILTER(REGEX(STR(?dataPoint), "^http://purl\\.org/mit/mmo/usecase#DP[0-9]{2}_"))
+  FILTER(STRSTARTS(STR(?moduleClass), "http://purl.org/mit/mmo/modules/"))
+  FILTER(STRSTARTS(STR(?cdfAnchor), "http://purl.org/mit/mmo/cdf#"))
+}

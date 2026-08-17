@@ -1,0 +1,12 @@
+PREFIX fhir: <http://hl7.org/fhir/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+ASK WHERE {
+  FILTER NOT EXISTS {
+    ?dataPoint a ?icd10Class ;
+      rdf:value ?quantity .
+    ?quantity a fhir:Quantity .
+    FILTER(REGEX(STR(?dataPoint), "^http://purl\\.org/mit/mmo/usecase#DP[0-9]{2}_"))
+    FILTER(STRSTARTS(STR(?icd10Class), "http://purl.org/mit/mmo/modules/icd10#"))
+  }
+}

@@ -1,0 +1,6 @@
+PREFIX cdf: <http://purl.org/mit/mmo/cdf#>
+PREFIX usecase: <http://purl.org/mit/mmo/usecase#>
+
+ASK WHERE {
+  usecase:DP04_WeightLoss a cdf:HealthProcess .
+}

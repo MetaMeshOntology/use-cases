@@ -85,6 +85,7 @@
   <!-- Describes unintentional body weight reduction. -->
   <!-- Often used as an indicator in nutritional and psychiatric evaluations. -->
   <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP04_WeightLoss">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/snomed#816160009"/>
     <rdf:type rdf:resource="http://purl.org/mit/mmo/cdf#PhysiologicalProcess"/>
     <rdfs:label xml:lang="en">Weight loss</rdfs:label>
     <rdfs:comment xml:lang="en">Involuntary loss of body mass over a defined period of time.</rdfs:comment>
@@ -173,6 +174,7 @@
   <!-- Psychological pressure due to economic instability or debt. -->
   <!-- Affects decision-making, mental well-being, and health-seeking behavior. -->
   <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP10_FinancialStress">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/soho#10091601"/>
     <rdf:type rdf:resource="http://purl.org/mit/mmo/cdf#PsychologicalDisposition"/>
     <rdfs:label xml:lang="en">Financial stress</rdfs:label>
     <rdfs:comment xml:lang="en">Emotional and cognitive strain associated with economic hardship or financial insecurity.</rdfs:comment>
@@ -566,6 +568,7 @@
   <!-- Measures working memory and executive control by recalling digit sequences in reverse. -->
   <!-- Common subtest in intelligence and attention assessments. -->  
   <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP36_DigitSpanReverse">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/umls#C0589053"/>
     <rdf:type rdf:resource="http://purl.org/mit/mmo/cdf#CognitivePerformance"/>
     <rdfs:label xml:lang="en">Digit span reverse</rdfs:label>
     <rdfs:comment xml:lang="en">Task requiring backward recall of number sequences, used to assess working memory and mental manipulation.</rdfs:comment>
@@ -623,6 +626,7 @@
   <!-- Assesses visual attention, sequencing, and motor speed through number tracing. -->
   <!-- Often used in cognitive screening and executive function evaluation. -->
   <rdf:Description rdf:about="http://purl.org/mit/mmo/usecase#DP39_TMT_A">
+    <rdf:type rdf:resource="http://purl.org/mit/mmo/modules/umls#C4063946"/>
     <rdf:type rdf:resource="http://purl.org/mit/mmo/cdf#CognitivePerformance"/>
     <rdfs:label xml:lang="en">Trail Making Test Part A</rdfs:label>
     <rdfs:comment xml:lang="en">Test where individuals rapidly connect numbered circles in order, used to assess visual-motor tracking.</rdfs:comment>

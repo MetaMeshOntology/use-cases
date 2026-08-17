@@ -1,0 +1,123 @@
+name: Competency Questions
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out use cases
+        uses: actions/checkout@v4
+        with:
+          path: use-cases
+
+      - name: Check out MMO core
+        uses: actions/checkout@v4
+        with:
+          repository: MetaMeshOntology/meta-mesh-ontology
+          ref: v1.0.1
+          path: meta-mesh-ontology
+
+      - name: Check out CDF
+        uses: actions/checkout@v4
+        with:
+          repository: MetaMeshOntology/core-domain-framework
+          ref: v1.0.1
+          path: core-domain-framework
+
+      - name: Check out ACESO module
+        uses: actions/checkout@v4
+        with:
+          repository: MetaMeshOntology/aceso-module
+          ref: v1.0.0
+          path: aceso-module
+
+      - name: Check out AWARE module
+        uses: actions/checkout@v4
+        with:
+          repository: MetaMeshOntology/aware-module
+          ref: v1.0.0
+          path: aware-module
+
+      - name: Check out GO module
+        uses: actions/checkout@v4
+        with:
+          repository: MetaMeshOntology/go-module
+          ref: v1.0.0
+          path: go-module
+
+      - name: Check out HiTOP module
+        uses: actions/checkout@v4
+        with:
+          repository: MetaMeshOntology/hitop-module
+          ref: v1.0.0
+          path: hitop-module
+
+      - name: Check out ICD-10 module
+        uses: actions/checkout@v4
+        with:
+          repository: MetaMeshOntology/icd10-module
+          ref: v1.0.0
+          path: icd10-module
+
+      - name: Check out ISO 37120 module
+        uses: actions/checkout@v4
+        with:
+          repository: MetaMeshOntology/iso37120-module
+          ref: v1.0.0
+          path: iso37120-module
+
+      - name: Check out LOINC module
+        uses: actions/checkout@v4
+        with:
+          repository: MetaMeshOntology/loinc-module
+          ref: v1.0.0
+          path: loinc-module
+
+      - name: Check out SNOMED module
+        uses: actions/checkout@v4
+        with:
+          repository: MetaMeshOntology/snomed-module
+          ref: v1.0.0
+          path: snomed-module
+
+      - name: Check out SOHO module
+        uses: actions/checkout@v4
+        with:
+          repository: MetaMeshOntology/soho-module
+          ref: v1.0.0
+          path: soho-module
+
+      - name: Check out UMLS module
+        uses: actions/checkout@v4
+        with:
+          repository: MetaMeshOntology/umls-module
+          ref: v1.0.0
+          path: umls-module
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: use-cases/requirements-validation.txt
+
+      - name: Install validation dependencies
+        run: python -m pip install -r use-cases/requirements-validation.txt
+
+      - name: Run competency questions
+        working-directory: use-cases
+        run: python scripts/run_competency_questions.py
+
+      - name: Upload validation reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: competency-question-reports
+          path: use-cases/validation/competency_questions/reports/

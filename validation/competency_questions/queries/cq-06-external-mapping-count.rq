@@ -1,0 +1,12 @@
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT (COUNT(DISTINCT ?dataPoint) AS ?value)
+WHERE {
+  ?dataPoint ?mappingPredicate ?externalResource .
+  VALUES ?mappingPredicate {
+    skos:exactMatch
+    skos:closeMatch
+    skos:relatedMatch
+  }
+  FILTER(REGEX(STR(?dataPoint), "^http://purl\\.org/mit/mmo/usecase#DP[0-9]{2}_"))
+}

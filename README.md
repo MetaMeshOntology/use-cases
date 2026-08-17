@@ -48,14 +48,34 @@ Full module index:
 - Examples of multimodal integration (clinical, sensor, social, environmental, biomedical)  
 - FAIR-compliant ontology-driven data structuring  
 
+## 🧪 Competency Questions and Integration Validation
+
+The repository contains a versioned competency-question suite that evaluates
+the combined MMO, CDF, 10-module, and synthetic use-case graph. The suite
+defines 11 questions with explicit expected results and pass criteria, plus 4
+negative controls. It produces JSON, Markdown, and JUnit reports and returns a
+nonzero exit status on any mismatch.
+
+Run it from this repository in the standard sibling-checkout workspace:
+
+```bash
+.venv/bin/python scripts/run_competency_questions.py
+```
+
+See [`validation/competency_questions/README.md`](validation/competency_questions/README.md)
+for scope, interpretation limits, version controls, and reproduction details.
+
 ## 📖 Citation
 
 If you refer to the registry in your work, please cite:
 
-Meta Mesh Ontology  
-Version 1.0.0 (2025-10-25)  
-MetaMeshOntology GitHub  
-[https://github.com/MetaMeshOntology](https://github.com/MetaMeshOntology) 
+MMO Use Cases: Synthetic Mental Health Competency-Question Evaluation
+
+Version 1.1.0 (2026-08-17)
+
+MetaMeshOntology GitHub
+
+[https://github.com/MetaMeshOntology/use-cases](https://github.com/MetaMeshOntology/use-cases)
 
 ## 🛠 Contributing
 

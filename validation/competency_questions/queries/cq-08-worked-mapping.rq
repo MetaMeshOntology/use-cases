@@ -1,0 +1,13 @@
+PREFIX mmo: <http://purl.org/mit/mmo#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX usecase: <http://purl.org/mit/mmo/usecase#>
+PREFIX snomedModule: <http://purl.org/mit/mmo/modules/snomed#>
+
+ASK WHERE {
+  usecase:DP02_Dyssomnia a snomedModule:44186003 ;
+    skos:exactMatch <http://purl.bioontology.org/ontology/SNOMEDCT/44186003> .
+  snomedModule:44186003 mmo:isConstantRefinementOf ?cdfAnchor ;
+    mmo:hasExternalParent ?sourceParent ;
+    mmo:isMappedTo ?externalMapping .
+  FILTER(STRSTARTS(STR(?cdfAnchor), "http://purl.org/mit/mmo/cdf#"))
+}

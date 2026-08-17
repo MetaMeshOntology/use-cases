@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "suite_id": "mmo-synthetic-use-case-cq",
+  "suite_version": "1.0.0",
+  "description": "Competency-question suite for the 50-variable MMO synthetic mental health use case.",
+  "inputs": [
+    {"id": "use_case", "path": "data/mmo_usecase_patient001.rdf", "format": "xml", "version": "1.1.0"},
+    {"id": "mmo", "path": "../meta-mesh-ontology/ontology/mmo.ttl", "format": "turtle", "version": "1.0.1"},
+    {"id": "cdf", "path": "../core-domain-framework/ontology/cdf-mmo.ttl", "format": "turtle", "version": "1.0.1"},
+    {"id": "aceso", "path": "../aceso-module/ontology/aceso-mmo-module.ttl", "format": "turtle", "version": "1.0.0"},
+    {"id": "aware", "path": "../aware-module/ontology/aware-mmo-module.ttl", "format": "turtle", "version": "1.0.0"},
+    {"id": "go", "path": "../go-module/ontology/go-mmo-module.ttl", "format": "turtle", "version": "1.0.0"},
+    {"id": "hitop", "path": "../hitop-module/ontology/hitop-mmo-module.ttl", "format": "turtle", "version": "1.0.0"},
+    {"id": "icd10", "path": "../icd10-module/ontology/icd10-mmo-module.ttl", "format": "turtle", "version": "1.0.0"},
+    {"id": "iso37120", "path": "../iso37120-module/ontology/iso37120-mmo-module.ttl", "format": "turtle", "version": "1.0.0"},
+    {"id": "loinc", "path": "../loinc-module/ontology/loinc-mmo-module.ttl", "format": "turtle", "version": "1.0.0"},
+    {"id": "snomed", "path": "../snomed-module/ontology/snomed-mmo-module.ttl", "format": "turtle", "version": "1.0.0"},
+    {"id": "soho", "path": "../soho-module/ontology/soho-mmo-module.ttl", "format": "turtle", "version": "1.0.0"},
+    {"id": "umls", "path": "../umls-module/ontology/umls-mmo-module.ttl", "format": "turtle", "version": "1.0.0"}
+  ],
+  "questions": [
+    {"id": "CQ-01", "title": "Use-case data-point cardinality", "capability": "Retrieve the complete synthetic variable set.", "query": "queries/cq-01-data-point-count.rq", "result_type": "integer", "variable": "value", "expected": 50},
+    {"id": "CQ-02", "title": "Patient association completeness", "capability": "Verify that every data point is associated with the synthetic patient.", "query": "queries/cq-02-patient-associations.rq", "result_type": "boolean", "expected": true},
+    {"id": "CQ-03", "title": "Module coverage", "capability": "Retrieve five data points from each of the ten domain modules.", "query": "queries/cq-03-module-coverage.rq", "result_type": "rows", "variables": ["module", "count"], "expected_file": "expected/cq-03-module-coverage.json"},
+    {"id": "CQ-04", "title": "CDF traversal completeness", "capability": "Traverse every data point through its module class to at least one CDF anchor.", "query": "queries/cq-04-cdf-traversal.rq", "result_type": "integer", "variable": "value", "expected": 50},
+    {"id": "CQ-05", "title": "Source provenance completeness", "capability": "Verify source provenance for every module class used by the synthetic graph.", "query": "queries/cq-05-source-provenance.rq", "result_type": "boolean", "expected": true},
+    {"id": "CQ-06", "title": "External semantic-link coverage", "capability": "Retrieve data points carrying at least one explicit SKOS mapping.", "query": "queries/cq-06-external-mapping-count.rq", "result_type": "integer", "variable": "value", "expected": 47},
+    {"id": "CQ-07", "title": "FHIR Quantity completeness", "capability": "Verify that each FHIR Quantity contains code, system, and unit information.", "query": "queries/cq-07-fhir-quantity-completeness.rq", "result_type": "boolean", "expected": true},
+    {"id": "CQ-08", "title": "Worked mapping traceability", "capability": "Trace the dyssomnia example from use-case resource through the SNOMED module to CDF and external mappings.", "query": "queries/cq-08-worked-mapping.rq", "result_type": "boolean", "expected": true},
+    {"id": "CQ-09", "title": "Distinct CDF-anchor retrieval", "capability": "Retrieve the distinct CDF anchors reached by the synthetic data points.", "query": "queries/cq-09-cdf-anchor-count.rq", "result_type": "integer", "variable": "value", "expected": 16},
+    {"id": "CQ-10", "title": "Selected OWL entailment", "capability": "Infer that the weight-loss data point is an instance of cdf:HealthProcess.", "query": "queries/cq-10-selected-entailment.rq", "result_type": "boolean", "reasoning": "owlrl", "expected": true},
+    {"id": "CQ-11", "title": "ICD-10 value-structure integrity", "capability": "Verify that ICD-10 data points are not represented through FHIR Quantity values.", "query": "queries/cq-11-icd10-quantity-integrity.rq", "result_type": "boolean", "expected": true}
+  ],
+  "negative_controls": [
+    {"id": "NC-01", "title": "Missing patient association", "fixture": "negative_controls/missing-patient-link.ttl", "query": "queries/cq-02-patient-associations.rq", "result_type": "boolean", "expected": false},
+    {"id": "NC-02", "title": "Incomplete FHIR Quantity", "fixture": "negative_controls/incomplete-fhir-quantity.ttl", "query": "queries/cq-07-fhir-quantity-completeness.rq", "result_type": "boolean", "expected": false},
+    {"id": "NC-03", "title": "Missing module provenance", "fixture": "negative_controls/missing-module-provenance.ttl", "query": "queries/cq-05-source-provenance.rq", "result_type": "boolean", "expected": false},
+    {"id": "NC-04", "title": "ICD-10 data point with FHIR Quantity value", "fixture": "negative_controls/icd10-fhir-quantity.ttl", "query": "queries/cq-11-icd10-quantity-integrity.rq", "result_type": "boolean", "expected": false}
+  ]
+}

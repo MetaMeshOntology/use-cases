@@ -1,0 +1,9 @@
+@prefix iao: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix usecase: <http://purl.org/mit/mmo/usecase#> .
+@prefix negative: <http://purl.org/mit/mmo/modules/negative#> .
+
+negative:MissingProvenanceClass a owl:Class .
+
+usecase:DP98_NegativeMissingProvenance a negative:MissingProvenanceClass ;
+  iao:IAO_0000136 usecase:Patient_001 .

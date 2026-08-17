@@ -1,0 +1,4 @@
+@prefix usecase: <http://purl.org/mit/mmo/usecase#> .
+@prefix snomed: <http://purl.org/mit/mmo/modules/snomed#> .
+
+usecase:DP99_NegativeMissingPatientLink a snomed:44186003 .

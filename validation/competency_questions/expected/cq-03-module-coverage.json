@@ -1,0 +1,12 @@
+[
+  {"module": "aceso", "count": "5"},
+  {"module": "aware", "count": "5"},
+  {"module": "go", "count": "5"},
+  {"module": "hitop", "count": "5"},
+  {"module": "icd10", "count": "5"},
+  {"module": "iso37120", "count": "5"},
+  {"module": "loinc", "count": "5"},
+  {"module": "snomed", "count": "5"},
+  {"module": "soho", "count": "5"},
+  {"module": "umls", "count": "5"}
+]
