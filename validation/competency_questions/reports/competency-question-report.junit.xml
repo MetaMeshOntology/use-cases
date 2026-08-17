@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="mmo-synthetic-use-case-cq" tests="15" failures="0">
+  <testcase classname="mmo.competency_questions" name="CQ-01 Use-case data-point cardinality" time="0.042749" />
+  <testcase classname="mmo.competency_questions" name="CQ-02 Patient association completeness" time="0.015348" />
+  <testcase classname="mmo.competency_questions" name="CQ-03 Module coverage" time="0.025578" />
+  <testcase classname="mmo.competency_questions" name="CQ-04 CDF traversal completeness" time="0.005874" />
+  <testcase classname="mmo.competency_questions" name="CQ-05 Source provenance completeness" time="0.025359000000000003" />
+  <testcase classname="mmo.competency_questions" name="CQ-06 External semantic-link coverage" time="0.003457" />
+  <testcase classname="mmo.competency_questions" name="CQ-07 FHIR Quantity completeness" time="0.004447" />
+  <testcase classname="mmo.competency_questions" name="CQ-08 Worked mapping traceability" time="0.003242" />
+  <testcase classname="mmo.competency_questions" name="CQ-09 Distinct CDF-anchor retrieval" time="0.005516" />
+  <testcase classname="mmo.competency_questions" name="CQ-10 Selected OWL entailment" time="0.00107" />
+  <testcase classname="mmo.competency_questions" name="CQ-11 ICD-10 value-structure integrity" time="0.0049889999999999995" />
+  <testcase classname="mmo.competency_questions" name="NC-01 Missing patient association" time="0.008078" />
+  <testcase classname="mmo.competency_questions" name="NC-02 Incomplete FHIR Quantity" time="0.003921" />
+  <testcase classname="mmo.competency_questions" name="NC-03 Missing module provenance" time="0.020886" />
+  <testcase classname="mmo.competency_questions" name="NC-04 ICD-10 data point with FHIR Quantity value" time="0.004781" />
+</testsuite>
