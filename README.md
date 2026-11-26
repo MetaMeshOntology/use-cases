@@ -67,7 +67,7 @@ for scope, interpretation limits, version controls, and reproduction details.
 
 ## 📖 Citation
 
-If you refer to the registry in your work, please cite:
+If you use these use-case artifacts in your work, please cite the version used:
 
 MMO Use Cases: Synthetic Mental Health Competency-Question Evaluation
 
@@ -76,6 +76,16 @@ Version 1.1.0 (2026-08-17)
 MetaMeshOntology GitHub
 
 [https://github.com/MetaMeshOntology/use-cases](https://github.com/MetaMeshOntology/use-cases)
+
+For the published framework and synthetic mental health evaluation, also cite:
+
+Blitz R, Richter M, Kerber A, Leenings R, Thun S, Opel N.
+Meta Mesh Ontology for Cross-Domain Mental Health Knowledge Integration:
+Development and Evaluation Study.
+JMIR Ment Health. 2026;13:e96311.
+https://doi.org/10.2196/96311
+
+For reproducibility, also identify the artifact release or Git commit used in your work.
 
 ## 🛠 Contributing
 

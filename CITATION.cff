@@ -1,19 +1,44 @@
 cff-version: 1.2.0
-message: "If you use these artifacts, please cite this release."
-title: "MMO Use Cases: Synthetic Mental Health Competency-Question Evaluation"
+message: If you use these artifacts, please cite the article below and identify the
+  artifact release or Git commit used.
+title: 'MMO Use Cases: Synthetic Mental Health Competency-Question Evaluation'
 type: software
 version: 1.1.0
 date-released: 2026-08-17
 authors:
-  - family-names: "Blitz"
-    given-names: "Rogério"
-    orcid: "https://orcid.org/0000-0002-4505-4593"
-repository-code: "https://github.com/MetaMeshOntology/use-cases"
+- family-names: Blitz
+  given-names: Rogério
+  orcid: https://orcid.org/0000-0002-4505-4593
+repository-code: https://github.com/MetaMeshOntology/use-cases
 license: CC-BY-4.0
 keywords:
-  - Meta Mesh Ontology
-  - mental health
-  - competency questions
-  - semantic interoperability
-  - RDF
-  - OWL
+- Meta Mesh Ontology
+- mental health
+- competency questions
+- semantic interoperability
+- RDF
+- OWL
+preferred-citation:
+  type: article
+  authors:
+  - family-names: Blitz
+    given-names: Rogério
+  - family-names: Richter
+    given-names: Maike
+  - family-names: Kerber
+    given-names: André
+  - family-names: Leenings
+    given-names: Ramona
+  - family-names: Thun
+    given-names: Sylvia
+  - family-names: Opel
+    given-names: Nils
+  title: 'Meta Mesh Ontology for Cross-Domain Mental Health Knowledge Integration:
+    Development and Evaluation Study'
+  journal: JMIR Mental Health
+  year: 2026
+  month: 10
+  volume: '13'
+  article-number: e96311
+  doi: 10.2196/96311
+  url: https://mental.jmir.org/2026/1/e96311/
